@@ -8,7 +8,7 @@ const LAYERS: usize = 7;
 const POINTS: usize = 256;
 
 mod motion;
-const VERT: &str = include_str!("shader.vert");
+const VERT: &str = include_str!("shaders/shader.vert");
 
 fn compile(gl: &Gl, kind: u32, src: &str) -> Result<WebGlShader, JsValue> {
     let s = gl.create_shader(kind).ok_or("no shader")?;
@@ -109,7 +109,11 @@ pub fn start(analyser: AnalyserNode, sample_rate: f32) -> Result<WebGlProgram, J
     gl.attach_shader(&prog, &compile(&gl, Gl::VERTEX_SHADER, VERT)?);
     gl.attach_shader(
         &prog,
-        &compile(&gl, Gl::FRAGMENT_SHADER, include_str!("shader.frag"))?,
+        &compile(
+            &gl,
+            Gl::FRAGMENT_SHADER,
+            include_str!("shaders/shader.frag"),
+        )?,
     );
     gl.link_program(&prog);
     if !gl.get_program_parameter(&prog, Gl::LINK_STATUS).is_truthy() {

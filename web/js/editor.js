@@ -1,7 +1,8 @@
-import { dust_motion } from "./pkg/viz.js";
+import { dust_motion } from "../pkg/viz.js";
 export const $ = (id) => document.getElementById(id);
+export const backdropURL = (name) => `assets/backgrounds/${name}`;
 export const icon = (name) =>
-  `<svg aria-hidden="true"><use href="icons.svg#${name}"/></svg>`;
+  `<svg aria-hidden="true"><use href="assets/icons/icons.svg#${name}"/></svg>`;
 export function icons(root = document) {
   for (const el of root.querySelectorAll("[data-icon]")) {
     el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
@@ -223,7 +224,7 @@ export function fields(s, tool, presets, filter) {
             (filter === 3 && !p.saved)
           )
             return "";
-          return `<div class="card"><button class="preset" data-index="${i}" aria-pressed="${s.preset === i}"><img alt="" src="thumbs/${i}.jpg">${icon("check")}${p.name}</button><button class="favorite" title="${p.saved ? "Unsave" : "Save"} ${p.name}" data-heart="${i}" aria-pressed="${!!p.saved}">${icon("heart")}</button></div>`;
+          return `<div class="card"><button class="preset" data-index="${i}" aria-pressed="${s.preset === i}"><img alt="" src="assets/thumbs/${i}.jpg">${icon("check")}${p.name}</button><button class="favorite" title="${p.saved ? "Unsave" : "Save"} ${p.name}" data-heart="${i}" aria-pressed="${!!p.saved}">${icon("heart")}</button></div>`;
         })
         .join(
           "",
@@ -308,7 +309,7 @@ export function fields(s, tool, presets, filter) {
             [...new Set(presets.map((p) => p.image || "bg.jpg"))]
               .map(
                 (img) =>
-                  `<button class="preset" data-image="${img}" aria-label="${img.split(".")[0]}" aria-pressed="${img === s.image}"><img src="${img}" alt=""></button>`,
+                  `<button class="preset" data-image="${img}" aria-label="${img.split(".")[0]}" aria-pressed="${img === s.image}"><img src="${backdropURL(img)}" alt=""></button>`,
               )
               .join("") +
             "</div>"

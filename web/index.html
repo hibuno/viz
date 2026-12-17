@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Visualizer Studio by Hibuno</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   </head>
   <body>
     <img hidden id="backdrop" alt="" /><img hidden id="art" alt="" />
-    <audio id="audio" src="demo.mp3" preload="metadata"></audio>
+    <audio id="audio" src="assets/audio/demo.mp3" preload="metadata"></audio>
     <input hidden id="song" type="file" accept="audio/*" /><input
       hidden
       id="logo"
@@ -40,7 +40,7 @@
       </div>
       <div class="actions">
         <div class="brand">
-          <img src="favicon.svg" width="38" height="38" alt="" />
+          <img src="assets/icons/favicon.svg" width="38" height="38" alt="" />
           <span>Visualizer Studio <small>by Hibuno</small></span>
         </div>
         <span class="divider"></span
@@ -188,6 +188,6 @@
       ><button id="cancel">Cancel</button>
     </div>
     <div id="msg" role="status"></div>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

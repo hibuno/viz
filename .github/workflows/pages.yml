@@ -21,16 +21,10 @@ jobs:
           rustup target add wasm32-unknown-unknown
           cargo install wasm-pack --version 0.15.2 --locked
       - name: Build WebAssembly
-        run: wasm-pack build --target web --release --locked
-      - name: Assemble site
-        run: |
-          mkdir -p _site/pkg
-          cp index.html style.css app.js editor.js presets.json *.jpg *.svg *.woff2 *.mp3 *-license.txt _site/
-          cp -R thumbs _site/
-          cp pkg/viz.js pkg/viz_bg.wasm _site/pkg/
+        run: wasm-pack build --target web --release --no-pack --no-typescript --out-dir web/pkg --locked
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: web
 
   deploy:
     needs: build

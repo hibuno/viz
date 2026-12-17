@@ -1,6 +1,7 @@
-import init, { start } from "./pkg/viz.js";
+import init, { start } from "../pkg/viz.js";
 import {
   $,
+  backdropURL,
   icon,
   icons,
   initial,
@@ -15,7 +16,16 @@ const audio = $("audio"),
   seek = $("seek"),
   nav = document.querySelector("nav"),
   panel = $("fields");
-const presets = await fetch("presets.json").then((r) => r.json());
+const presets = await fetch("data/presets.json").then((r) => r.json());
+// Version 1 project files store built-in media by filename.
+const builtInMedia = new Map([
+  ["demo.mp3", "assets/audio/demo.mp3"],
+  ["mark.svg", "assets/icons/mark.svg"],
+  ["favicon.svg", "assets/icons/favicon.svg"],
+  ...[defaults.image, ...presets.map((p) => p.image).filter(Boolean)].map(
+    (name) => [name, backdropURL(name)],
+  ),
+]);
 let state = structuredClone(initial),
   tool = "Presets",
   filter = 0,
@@ -141,7 +151,8 @@ function sync(redraw = false) {
     ["art", "art"],
     ["audio", "song"],
   ]) {
-    if ($(id).getAttribute("src") !== state[key]) $(id).src = state[key];
+    const src = builtInMedia.get(state[key]) ?? state[key];
+    if ($(id).getAttribute("src") !== src) $(id).src = src;
   }
   $("title").textContent = state.track;
   $("source").textContent =
@@ -314,15 +325,7 @@ $("project").onchange = async (e) => {
         const blob = await fetch(p[key]).then((r) => r.blob());
         p[key] = URL.createObjectURL(blob);
         assets.set(p[key], blob);
-      } else if (
-        ![
-          "demo.mp3",
-          "mark.svg",
-          "favicon.svg",
-          "bg.jpg",
-          ...presets.map((p) => p.image),
-        ].includes(p[key])
-      )
+      } else if (!builtInMedia.has(p[key]))
         throw Error();
     }
     if (
