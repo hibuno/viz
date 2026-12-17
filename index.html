@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visualizer Studio by Hibuno</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <img hidden id="backdrop" alt="" /><img hidden id="art" alt="" />
+    <audio id="audio" src="demo.mp3" preload="metadata"></audio>
+    <input hidden id="song" type="file" accept="audio/*" /><input
+      hidden
+      id="logo"
+      type="file"
+      accept="image/*"
+    /><input hidden id="bg" type="file" accept="image/*" /><input
+      hidden
+      id="project"
+      type="file"
+      accept=".json"
+    />
+    <header>
+      <div class="notice">
+        <span
+          >Want more ways to customize your visualizer?
+          <a
+            href="https://muvize.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Try muvize.com for free <span aria-hidden="true">↗</span></a
+          >
+        </span>
+        <button
+          id="dismiss"
+          title="Dismiss announcement"
+          data-icon="x"
+        ></button>
+      </div>
+      <div class="actions">
+        <div class="brand">
+          <img src="favicon.svg" width="38" height="38" alt="" />
+          <span>Visualizer Studio <small>by Hibuno</small></span>
+        </div>
+        <span class="divider"></span
+        ><label class="name"
+          ><input
+            id="name"
+            maxlength="60"
+            value="Afterglow"
+            aria-label="Project name" /><i data-icon="pencil"></i
+        ></label>
+        <div class="spacer"></div>
+        <button id="undo" title="Undo (Ctrl/⌘ Z)" data-icon="undo-2"></button
+        ><button
+          id="redo"
+          title="Redo (Ctrl/⌘ Shift Z)"
+          data-icon="redo-2"
+        ></button>
+        <span class="divider"></span
+        ><button
+          id="open"
+          title="Open project"
+          data-icon="folder-open"
+        ></button>
+        <button id="save" title="Save project file" data-icon="save">
+          <span>Save</span>
+        </button>
+        <button id="export" class="primary" data-icon="download">Export</button>
+      </div>
+    </header>
+    <nav aria-label="Editor tools"></nav>
+    <aside>
+      <div class="heading">
+        <h1></h1>
+        <button
+          id="closePanel"
+          title="Collapse panel"
+          data-icon="panel-left-close"
+        ></button>
+      </div>
+      <div id="fields"></div>
+    </aside>
+    <main>
+      <div class="toolbar">
+        <label class="dropdown"
+          ><i data-icon="monitor" id="formatIcon"></i
+          ><span id="formatLabel">Landscape</span><span id="ratio">16:9</span
+          ><i data-icon="chevron-down"></i
+          ><select id="format" aria-label="Format">
+            <option>Landscape</option>
+            <option>Portrait</option>
+            <option>Square</option>
+          </select></label
+        >
+        <div class="spacer"></div>
+        <span class="muted">Preview</span>
+        <label class="dropdown"
+          ><span id="qualityLabel">720p</span><i data-icon="chevron-down"></i
+          ><select id="quality" aria-label="Preview quality">
+            <option>360p</option>
+            <option>540p</option>
+            <option selected>720p</option>
+          </select></label
+        >
+        <button id="full" title="Fullscreen" data-icon="maximize"></button>
+      </div>
+      <div id="stage">
+        <canvas id="c" aria-label="Live visualizer preview"></canvas>
+      </div>
+      <div id="transport">
+        <div class="time">
+          <span id="current">0:00</span><span>/</span
+          ><span id="duration">1:36</span>
+        </div>
+        <div class="center">
+          <button
+            id="back"
+            title="Back 10 seconds"
+            data-icon="skip-back"
+          ></button
+          ><button
+            class="primary"
+            id="play"
+            title="Play"
+            data-icon="play"
+          ></button
+          ><button
+            id="next"
+            title="Forward 10 seconds"
+            data-icon="skip-forward"
+          ></button>
+        </div>
+        <div class="sound">
+          <button id="repeat" title="Repeat" data-icon="repeat-2"></button
+          ><button id="mute" title="Mute" data-icon="volume-2"></button
+          ><input type="range" id="volume" aria-label="Volume" value="75" />
+        </div>
+      </div>
+      <section id="timeline">
+        <div class="track">
+          <i data-icon="music-2"></i><strong id="title">Afterglow</strong
+          ><small id="source">Demo track</small>
+          <div class="spacer"></div>
+          <button id="upload" data-icon="upload">Upload audio</button>
+        </div>
+        <div class="scrub">
+          <div id="ruler"></div>
+          <canvas id="wave"></canvas>
+          <div id="head"></div>
+          <input
+            type="range"
+            aria-label="Seek"
+            id="seek"
+            min="0"
+            max="96"
+            step="0.01"
+            value="0"
+          />
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <div class="heading">
+          <h1>Export video</h1>
+          <button title="Close" data-icon="x"></button>
+        </div>
+        <p id="exportInfo"></p>
+        <label
+          >Resolution<select id="size">
+            <option>720p</option>
+            <option>1080p</option>
+          </select></label
+        >
+        <p>
+          Recording runs in real time from the start of the track. Keep this tab
+          open until the download begins.
+        </p>
+        <button id="record" class="primary" data-icon="download" type="button">
+          Start export
+        </button>
+      </form>
+    </dialog>
+    <div id="recording" hidden>
+      <span id="elapsed"></span><button id="stop">Finish early</button
+      ><button id="cancel">Cancel</button>
+    </div>
+    <div id="msg" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

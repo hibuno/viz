@@ -1,0 +1,120 @@
+[
+  { "name": "Prism Pulse", "image": "bg.jpg" },
+  {
+    "name": "Neon Nights",
+    "image": "city.jpg",
+    "style": 1,
+    "showLogo": false,
+    "layerCount": 3,
+    "palette": ["#fa76ff", "#9138ff", "#27dcff"],
+    "glow": 2,
+    "diameter": 0.82
+  },
+  {
+    "name": "Golden Hour",
+    "image": "forest.jpg",
+    "style": 1,
+    "flatShape": true,
+    "layerCount": 1,
+    "intensity": 1.35,
+    "palette": ["#fff3d2"],
+    "posY": -0.06
+  },
+  {
+    "name": "Aurora",
+    "image": "aurora.jpg",
+    "style": 3,
+    "layerCount": 4,
+    "palette": ["#d9fffb", "#4fffd6", "#38b5ff", "#8c54ff"],
+    "showLogo": false,
+    "mirrorCount": 4,
+    "spacing": 2
+  },
+  {
+    "name": "Ocean Drift",
+    "image": "ocean.jpg",
+    "style": 2,
+    "showLogo": false,
+    "layerCount": 3,
+    "resolution": 54,
+    "spacing": 2,
+    "palette": ["#ffffff", "#5cecff", "#1ab0ff"]
+  },
+  {
+    "name": "Sunset Lines",
+    "image": "sunset.jpg",
+    "flatShape": true,
+    "style": 3,
+    "layerCount": 4,
+    "palette": ["#ffffff", "#ffd7a0", "#ff847d", "#e36aff"],
+    "spacing": 2,
+    "posY": -0.08
+  },
+  {
+    "name": "Midnight",
+    "image": "skyline.jpg",
+    "style": 1,
+    "layerCount": 1,
+    "palette": ["#f5f6ff"],
+    "rotation": 180
+  },
+  {
+    "name": "Evergreen",
+    "image": "woods.jpg",
+    "style": 0,
+    "layerCount": 3,
+    "palette": ["#ecffe8", "#97f3bb", "#26cb82"],
+    "mirrorCount": 4,
+    "diameter": 0.85
+  },
+  {
+    "name": "Violet Echo",
+    "bgMode": 2,
+    "sky": "#50237c",
+    "ground": "#0d0923",
+    "style": 2,
+    "flatShape": true,
+    "layerCount": 5,
+    "palette": ["#ffbcff", "#ea7eff", "#ab6eff", "#9773ff", "#746cff"],
+    "spacing": 2,
+    "resolution": 48
+  },
+  {
+    "name": "Solar Flare",
+    "bgMode": 2,
+    "sky": "#711b18",
+    "ground": "#110c22",
+    "style": 3,
+    "mirrorCount": 6,
+    "palette": [
+      "#ffffff",
+      "#ffd957",
+      "#ff942b",
+      "#ff6440",
+      "#ff433a",
+      "#ff2056",
+      "#cc114b"
+    ],
+    "spacing": 2,
+    "showLogo": false
+  },
+  {
+    "name": "Night Drive",
+    "image": "city.jpg",
+    "flatShape": true,
+    "style": 0,
+    "layerCount": 3,
+    "palette": ["#fbb2ff", "#e331ff", "#2adaff"],
+    "posY": -0.1,
+    "reflection": 1
+  },
+  {
+    "name": "Mist",
+    "image": "forest.jpg",
+    "flatShape": true,
+    "style": 2,
+    "layerCount": 1,
+    "palette": ["#ffffff"],
+    "resolution": 48
+  }
+]
